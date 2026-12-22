@@ -1,0 +1,23 @@
+Rek Thida
+Computer Science Student & Developer
+Phnom Penh, Cambodia
+
+Email: hello@rekthida.dev
+
+About
+Computer Science student passionate about building modern, user-friendly web applications.
+
+Education
+- Royal University of Phnom Penh - Bachelor of Computer Science (2025 - Present)
+- Hun Sen Angk Snoul High School (2021 - 2024)
+- ETEC Center - IT and programming courses
+
+Experience
+- ICT Teacher, GSPP School
+- Backend Development Intern, KRU IT Solution
+
+Skills
+Frontend: HTML5, CSS3, JavaScript, React.js, Vue.js, Tailwind CSS
+Backend: PHP, Laravel, REST API Development
+Database: MySQL, PostgreSQL
+Tools: Git, GitHub, VS Code, Postman, Figma
