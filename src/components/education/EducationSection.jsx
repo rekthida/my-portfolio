@@ -12,10 +12,11 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import FadeIn from '../animations/FadeIn'
 import StaggerContainer from '../animations/StaggerContainer'
 import StaggerItem from '../animations/StaggerItem'
+import HorizontalScroller from '../common/HorizontalScroller'
 import SectionHeading from '../common/SectionHeading'
 import { education } from '../../data/education'
 
-export default function EducationSection() {
+export default function EducationSection({ horizontal = false }) {
   const shouldReduceMotion = useReducedMotion()
 
   const [selectedCertificate, setSelectedCertificate] = useState(null)
@@ -35,17 +36,27 @@ export default function EducationSection() {
           />
         </FadeIn>
 
-        <StaggerContainer
-          className="grid grid-cols-1 gap-7 md:grid-cols-2"
-          stagger={0.15}
-        >
-          {education.map((item, index) => (
-            <StaggerItem
-              key={`${item.school}-${item.degree}`}
-              direction="up"
-              distance={25}
-              scale={0.96}
-            >
+        <HorizontalScroller enabled={horizontal} label="Education and learning">
+          <StaggerContainer
+            className={
+              horizontal
+                ? 'horizontal-scroll-track flex w-max min-w-full gap-6'
+                : 'grid grid-cols-1 gap-7 md:grid-cols-2'
+            }
+            stagger={0.15}
+          >
+            {education.map((item) => (
+              <StaggerItem
+                key={`${item.school}-${item.degree}`}
+                direction="up"
+                distance={25}
+                scale={0.96}
+                className={
+                  horizontal
+                    ? 'horizontal-scroll-item w-[min(92vw,640px)] shrink-0 snap-start md:w-[min(70vw,640px)]'
+                    : undefined
+                }
+              >
               <motion.article
                 className="group h-full overflow-hidden rounded-[24px] border shadow-sm"
                 style={{
@@ -162,9 +173,10 @@ export default function EducationSection() {
 
                 </div>
               </motion.article>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </HorizontalScroller>
 
         {/* Certificate Modal */}
         <AnimatePresence>

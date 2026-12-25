@@ -12,9 +12,9 @@ export default function Home() {
       <Hero />
       <AboutSection />
       <SkillsSection />
-      <ProjectsSection />
-      <EducationSection />
-      <ActivitiesSection />
+      <ProjectsSection horizontal />
+      <EducationSection horizontal />
+      <ActivitiesSection horizontal />
       <ContactSection />
     </>
   )

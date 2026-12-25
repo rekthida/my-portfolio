@@ -3,12 +3,13 @@ import { motion, useReducedMotion } from 'motion/react'
 import FadeIn from '../animations/FadeIn'
 import StaggerContainer from '../animations/StaggerContainer'
 import StaggerItem from '../animations/StaggerItem'
+import HorizontalScroller from '../common/HorizontalScroller'
 import SectionHeading from '../common/SectionHeading'
 import { activities } from '../../data/activities'
 
 const icons = [GraduationCap, BriefcaseBusiness, Laptop]
 
-export default function ActivitiesSection() {
+export default function ActivitiesSection({ horizontal = false }) {
   const shouldReduceMotion = useReducedMotion()
 
   return (
@@ -21,15 +22,32 @@ export default function ActivitiesSection() {
           />
         </FadeIn>
 
-        <StaggerContainer
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-          stagger={0.1}
+        <HorizontalScroller
+          enabled={horizontal}
+          label="Experience and activities"
         >
-          {activities.map((item, index) => {
-            const Icon = icons[index % icons.length]
+          <StaggerContainer
+            className={
+              horizontal
+                ? 'horizontal-scroll-track flex w-max min-w-full gap-6'
+                : 'grid gap-6 md:grid-cols-2 lg:grid-cols-3'
+            }
+            stagger={0.1}
+          >
+            {activities.map((item, index) => {
+              const Icon = icons[index % icons.length]
 
-            return (
-              <StaggerItem key={item.title} scale={0.95} distance={15}>
+              return (
+                <StaggerItem
+                  key={item.title}
+                  scale={0.95}
+                  distance={15}
+                  className={
+                    horizontal
+                      ? 'horizontal-scroll-item w-[calc(100vw-32px)] shrink-0 snap-start sm:w-[calc(100vw-40px)] md:w-[calc((100vw-64px)/2)] lg:w-[min(30.5vw,357px)]'
+                      : undefined
+                  }
+                >
                 <motion.article
                   whileHover={shouldReduceMotion ? undefined : { y: -6 }}
                   transition={{ duration: 0.25 }}
@@ -101,10 +119,11 @@ export default function ActivitiesSection() {
                     </div>
                   </div>
                 </motion.article>
-              </StaggerItem>
-            )
-          })}
-        </StaggerContainer>
+                </StaggerItem>
+              )
+            })}
+          </StaggerContainer>
+        </HorizontalScroller>
       </div>
     </section>
   )

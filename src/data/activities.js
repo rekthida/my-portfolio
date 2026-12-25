@@ -14,6 +14,6 @@ export const activities = [
   image: '/images/activities/aia.png',
   description: 'Participated as a volunteer in the AIA Pink Run, supporting event activities and helping contribute to a meaningful community event promoting health and breast cancer awareness.',
   tags: ['Volunteering', 'Teamwork', 'Community'],
-}
+},
 
 ]
