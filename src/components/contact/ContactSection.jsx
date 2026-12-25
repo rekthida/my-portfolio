@@ -1,5 +1,5 @@
 
-import { BriefcaseBusiness, Code2, Mail } from 'lucide-react'
+import { BriefcaseBusiness, Code2, Mail, Send } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import FadeIn from '../animations/FadeIn'
 import StaggerContainer from '../animations/StaggerContainer'
@@ -16,6 +16,13 @@ export default function ContactSection() {
       label: 'Email',
       detail: personal.email,
       Icon: Mail,
+    },
+    {
+      href: personal.telegram,
+      label: 'Telegram',
+      detail: '@thidarek',
+      Icon: Send,
+      external: true,
     },
     {
       href: personal.github,
@@ -49,7 +56,7 @@ export default function ContactSection() {
         </FadeIn>
 
         <StaggerContainer
-          className="mx-auto grid max-w-4xl gap-5 md:grid-cols-3"
+          className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-4"
           stagger={0.12}
         >
           {contacts.map(({ href, label, detail, Icon, external }) => (

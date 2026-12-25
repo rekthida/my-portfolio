@@ -5,6 +5,6 @@ export const personal = {
   email: 'thidaarek@gmail.com',
   github: 'https://github.com/rekthida',
   linkedin: 'https://www.linkedin.com/in/thida-rek-8248a7437/',
-  telegram: 'https://t.me/@thidarek',
+  telegram: 'https://t.me/thidarek',
   location: 'Phnom Penh, Cambodia',
 }

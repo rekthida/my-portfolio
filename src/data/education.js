@@ -1,11 +1,3 @@
-import rupp from '../assets/education/rupp-share.jpg'
-import highSchool from '../assets/education/high-school.jpg'
-import etec from '../assets/education/etec.JPG'
-
-import frontendCert from '../assets/education/rupp-share.jpg'
-import backendCert from '../assets/education/rupp-share.jpg'
-import mobileCert from '../assets/education/rupp-share.jpg'
-
 export const education = [
   {
     school: 'Royal University of Phnom Penh',
@@ -14,8 +6,8 @@ export const education = [
     category: 'UNIVERSITY',
     note: 'Currently pursuing a Bachelor degree in Computer Science, focusing on software development and modern technologies.',
     skills: ['Computer Science', 'Programming', 'Web Development'],
-    image: rupp,
-    certificate: frontendCert,
+    image: '/images/education/rupp-share.jpg',
+    certificate: '',
     status: 'current',
   },
   {
@@ -25,8 +17,8 @@ export const education = [
     category: 'HIGH SCHOOL',
     note: 'Completed general education and developed a strong academic foundation.',
     skills: ['General Education', 'Mathematics'],
-    image: highSchool,
-    certificate: frontendCert,
+    image: '/images/education/high-school.jpg',
+    certificate: '',
     status: 'completed',
   },
 {
@@ -36,8 +28,8 @@ export const education = [
   category: 'PROFESSIONAL COURSE',
   note: 'Completed practical frontend development training, learning how to build responsive and interactive web interfaces.',
   skills: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'Git', 'GitHub'],
-  image: etec,
-  certificate: frontendCert,
+  image: '/images/education/web.jpg',
+  certificate: '',
   status: 'completed',
 },
 {
@@ -47,8 +39,8 @@ export const education = [
   category: 'PROFESSIONAL COURSE',
   note: 'Completed backend development training, focusing on server-side programming, database management, and API development.',
   skills: ['PHP', 'Laravel', 'PostgreSQL', 'REST API'],
-  image: etec,
-  certificate: backendCert,
+  image: '/images/education/etec.jpg',
+  certificate: '',
   status: 'completed',
 },
 {
@@ -58,8 +50,8 @@ export const education = [
   category: 'PROFESSIONAL COURSE',
   note: 'Completed mobile application development training using Flutter and Dart, with Laravel APIs and PostgreSQL database integration.',
   skills: ['Dart', 'Flutter', 'Laravel', 'REST API', 'PostgreSQL'],
-  image: etec,
-  certificate: mobileCert,
+  image: '/images/education/mobile.jpg',
+  certificate: '',
   status: 'completed',
 },
 ]
